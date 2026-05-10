@@ -1,28 +1,30 @@
 # Repository Guidelines
 
 ## Project Overview
-This repository currently contains a single planning document for a private “tree + ornaments” website. There is no application code yet; treat this repo as a source of truth for scope, requirements, and sequencing.
+This repository contains a small static tree + ornaments advent-calendar site. Treat the app files and content JSON as the source of truth for behavior, and keep planning notes aligned when implementation details change.
 
 ## Project Structure & Module Organization
-- `Plan.txt`: Primary product/engineering plan. Use it as the baseline for features, dates, and deliverables.
-- No source, tests, or assets directories exist yet. When scaffolding code, add a conventional layout (e.g., `src/`, `public/`, `tests/`) and update this guide.
+- `index.html`: App shell, modal markup, and static script/style includes.
+- `app.js`: Unlock flow, ornament rendering, admin mode, and content loading.
+- `styles.css`: Visual styling for the tree, ornaments, modal, and responsive layout.
+- `content/days.json`: Ornament dates, titles, body copy, media references, and hints.
+- `content/passphrases.json`: Unlock passphrases indexed to `content/days.json`.
+- `media/`: Referenced GIF/image assets.
+- `Plan.txt` and `Writeup.txt`: Planning/context documents; update them when product direction changes.
 
 ## Build, Test, and Development Commands
-No build or test tooling is configured yet. Once a framework is chosen, document the primary commands here. Example patterns:
-- `npm run dev`: start local development server.
-- `npm test`: run unit tests.
-- `npm run build`: produce production assets.
+No build tooling is configured; the site is plain HTML/CSS/JavaScript.
+- `python -m http.server 8000`: serve the repo locally so `fetch()` can load JSON files.
+- `node --check app.js`: verify JavaScript syntax after behavior changes.
+- `git diff --check`: catch whitespace errors before committing.
 
 ## Coding Style & Naming Conventions
 - Prefer clear, descriptive names aligned with the domain: `ornaments`, `unlockDate`, `days.json`.
-- Use consistent file naming (e.g., `kebab-case` for files, `camelCase` for variables).
-- Add lint/format tooling when code is introduced (e.g., ESLint/Prettier) and document the rules here.
+- Use `camelCase` for JavaScript variables and functions, and keep content keys stable across JSON and DOM state.
+- Keep JSON arrays aligned by index where the app expects it, especially `days.json` and `passphrases.json`.
 
 ## Testing Guidelines
-No tests are present. When added:
-- Place unit tests alongside code or in `tests/` using the chosen framework (e.g., Vitest/Jest).
-- Name tests after behavior (e.g., `unlock-logic.spec.ts`).
-- Document any coverage expectations once agreed.
+No automated test suite is present. For small edits, run `node --check app.js` and `git diff --check`. For UI/content changes, serve locally and smoke-test at least the first ornament, locked ornament state, passphrase failure state, and admin toggle path.
 
 ## Commit & Pull Request Guidelines
 There is no commit convention established yet. Until one is chosen:
